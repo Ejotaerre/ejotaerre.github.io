@@ -1,0 +1,257 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101010" />
+    <title>Emmanuel Marcos Júnior — Desenvolvimento e design</title>
+    <meta
+      name="description"
+      content="Desenvolvedor full stack e designer em Jacobina, Bahia. Projetos de produto, automação e direção visual de Emmanuel Marcos Júnior."
+    />
+    <meta
+      property="og:title"
+      content="Emmanuel Marcos Júnior — Desenvolvimento e design"
+    />
+    <meta
+      property="og:description"
+      content="Sistemas web, identidade visual e automações. Projetos e experiências de Emmanuel Marcos Júnior."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://ejotaerre.github.io/" />
+    <meta property="og:url" content="https://ejotaerre.github.io/" />
+    <meta
+      property="og:image"
+      content="https://ejotaerre.github.io/assets/capa.webp"
+    />
+    <link rel="icon" href="assets/em.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/dm-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="assets/capa.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="selection.js"></script>
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#projetos" data-en="Skip to projects"
+      >Pular para os projetos</a
+    >
+    <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path
+          d="M4 20 20 4M4 4h16v16"
+          stroke="currentColor"
+          stroke-width="1.45"
+          fill="none"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <a class="logo" href="#inicio" aria-label="Emmanuel Marcos Júnior"
+        >emj<span>.</span></a
+      >
+      <div class="top-actions">
+        <button class="lang" aria-label="English">EN</button>
+        <button class="menu" aria-haspopup="dialog" aria-controls="nav">
+          Menu <i></i>
+        </button>
+      </div>
+    </header>
+    <dialog id="nav" aria-label="Menu">
+      <div class="navtop">
+        <span class="micro" data-en="Navigation">Navegação</span
+        ><button class="close" data-en="Close">Fechar</button>
+      </div>
+      <nav>
+        <a href="#inicio" data-en="Home">Início</a>
+        <a href="#projetos" data-en="Selected work">Projetos</a>
+        <a href="#visual" data-en="Visual archive">Arquivo visual</a>
+        <a href="#sobre" data-en="About">Sobre mim</a>
+        <a href="#experiencia" data-en="Experience">Experiência</a>
+        <a href="#contato" data-en="Contact">Contato</a>
+      </nav>
+      <a class="mail" href="mailto:emso.junior@gmail.com"
+        >emso.junior@gmail.com</a
+      >
+    </dialog>
+    <dialog id="viewer" aria-label="Galeria">
+      <button class="close" data-en="Close">Fechar</button
+      ><button id="prev" aria-label="Anterior" data-aria="Previous">←</button>
+      <figure>
+        <img alt="" />
+        <figcaption></figcaption>
+      </figure>
+      <button id="forward" aria-label="Próximo" data-aria="Next">→</button>
+    </dialog>
+    <main>
+      <div class="scene" id="inicio">
+        <section class="hero" aria-label="Emmanuel Marcos Júnior">
+          <img
+            class="cover"
+            src="assets/capa.webp"
+            alt="Emmanuel Marcos Júnior"
+            fetchpriority="high"
+          />
+          <div class="hero-title">
+            <p class="micro">
+              <span class="status"></span
+              ><span data-en="Available for remote work"
+                >Disponível para trabalho remoto</span
+              >
+            </p>
+            <h1>
+              <span>Emmanuel</span
+              ><span>Marcos Júnior<span class="dot">.</span></span>
+            </h1>
+          </div>
+          <div class="hero-bottom">
+            <p>
+              <span data-en="Full-stack development,"
+                >Desenvolvimento full stack,</span
+              ><br /><span data-en="design and AI automation."
+                >design e automação com IA.</span
+              >
+            </p>
+            <a class="explore" href="#projetos"
+              ><span data-en="Explore work">Ver projetos</span
+              ><svg><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </section>
+      </div>
+      <section class="work pad" id="projetos">
+        <div class="section-head">
+          <span class="micro" data-en="01 / Selected work">01 / Portfólio</span
+          ><span class="micro">2025 — 2026</span>
+        </div>
+        <h2 data-en="Selected work">Projetos selecionados</h2>
+        <div id="collection"></div>
+        <div class="archive" id="visual">
+          <div class="section-head">
+            <span class="micro" data-en="Design archive / 08 pieces"
+              >Arquivo visual / 08 peças</span
+            >
+            <div class="steppers">
+              <button id="left" aria-label="Anterior" data-aria="Previous">
+                ←</button
+              ><button id="right" aria-label="Próximo" data-aria="Next">
+                →
+              </button>
+            </div>
+          </div>
+          <h2 data-en="Visual direction">Direção visual</h2>
+          <p
+            data-en="I use generative AI in the creative process and HTML, CSS and JavaScript to produce carousels for SALG. For LAIGOS, I adapt academic announcements and campaigns for feeds and stories."
+          >
+            Combino IA generativa, HTML, CSS e JavaScript para produzir os
+            carrosséis do SALG. Para a LAIGOS, adapto campanhas e eventos
+            acadêmicos aos formatos de feed e stories.
+          </p>
+          <div class="frames"></div>
+        </div>
+      </section>
+      <section id="sobre" class="pad about">
+        <div class="section-head">
+          <span class="micro" data-en="02 / About">02 / Sobre mim</span
+          ><span class="micro city">Jacobina, Bahia &nbsp; <time></time></span>
+        </div>
+        <div class="profile">
+          <div class="bio-visual"></div>
+          <div class="profile-text">
+            <h2 data-en="I work across design and engineering.">
+              Meu trabalho une design e programação.
+            </h2>
+            <p
+              data-en="At LXP, I calculated costs, checked payments and tracked sales. I also built the software our team used to see those numbers. Working on both sides shaped how I design products today."
+            >
+              Na LXP, eu calculava custos, conferia pagamentos e acompanhava as
+              vendas. Também desenvolvia o sistema que a equipe usava para ver
+              esses números. Trabalhar dos dois lados mudou a forma como desenho
+              produtos.
+            </p>
+            <p
+              data-en="Today, I build web applications, connect services through APIs and create visual campaigns. I also teach AI and programming at SALG Club, from writing the scripts to editing the lessons."
+            >
+              Hoje, desenvolvo aplicações web, conecto serviços por APIs e crio
+              campanhas visuais. Também ensino IA e programação no SALG Club, do
+              roteiro à edição das aulas.
+            </p>
+            <a class="line-link" href="#contato"
+              ><span data-en="Get in touch">Entre em contato</span
+              ><svg><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section class="experience pad" id="experiencia">
+        <div class="section-head">
+          <span class="micro" data-en="03 / Experience">03 / Trajetória</span>
+        </div>
+        <h2 data-en="Experience">Experiência</h2>
+        <div class="history"></div>
+        <div class="academics">
+          <div>
+            <h3 data-en="Education">Formação</h3>
+            <p>
+              <span
+                class="degree"
+                data-en="MBA in Business Intelligence, Management &amp; Analytics"
+                >MBA em Business Intelligence, Management &amp; Analytics</span
+              ><br /><span>Faculdade Ages · 2026</span>
+            </p>
+            <p data-en="Interdisciplinary Bachelor’s in Science and Technology">
+              Bacharelado Interdisciplinar em Ciência e Tecnologia
+            </p>
+            <span>Universidade Federal da Bahia · 2025</span>
+          </div>
+          <div>
+            <h3 data-en="Languages">Idiomas</h3>
+            <p data-en="Portuguese · Native">Português · Nativo</p>
+            <p data-en="English · Advanced">Inglês · Avançado</p>
+            <p data-en="Spanish · Intermediate">Espanhol · Intermediário</p>
+            <p data-en="Italian · Basic">Italiano · Básico</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="pad" id="contato">
+      <div class="section-head">
+        <span class="micro" data-en="04 / Contact">04 / Contato</span
+        ><span class="micro"
+          ><span class="status"></span
+          ><span data-en="Remote · Brazil">Remoto · Brasil</span></span
+        >
+      </div>
+      <h2 data-en="Let’s talk.">Vamos conversar?</h2>
+      <div class="links">
+        <a href="mailto:emso.junior@gmail.com"
+          >emso.junior@gmail.com <svg><use href="#arrow" /></svg
+        ></a>
+        <a href="https://wa.me/5574981075782" target="_blank" rel="noopener"
+          >WhatsApp <svg><use href="#arrow" /></svg
+        ></a>
+        <a href="https://github.com/ejotaerre" target="_blank" rel="noopener"
+          >GitHub <svg><use href="#arrow" /></svg
+        ></a>
+      </div>
+      <div class="bottomline">
+        <span>© 2026 Emmanuel Marcos Júnior</span
+        ><a href="#inicio"
+          ><span data-en="Back to top">Voltar ao topo</span> ↑</a
+        >
+      </div>
+    </footer>
+    <dialog id="case" aria-labelledby="case-name">
+      <div class="navtop">
+        <small class="micro"></small
+        ><button class="close" data-en="Close">Fechar</button>
+      </div>
+      <div id="case-body"></div>
+    </dialog>
+  </body>
+</html>
