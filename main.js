@@ -22,6 +22,15 @@ const timeline = () => [
   ],
   [
     "2026 — " + t("hoje", "now"),
+    "EVIG",
+    t("Sócio, produção e design", "Co-owner, production and design"),
+    t(
+      "A EVIG é a antiga SALG Agência, que toco com meus sócios. Atendo os clientes, entendo o que eles precisam, pesquiso estilos e desenvolvo as ideias. Também produzo peças em áudio, vídeo e design, como as da GF2 Car.",
+      "EVIG, formerly SALG Agência, is a business I run with my partners. I talk to clients, work out what they need, research styles and develop ideas. I also produce audio, video and design work, such as the GF2 Car pieces.",
+    ),
+  ],
+  [
+    "2026 — " + t("hoje", "now"),
     "SALG Club",
     t("Cofundador e instrutor", "Co-founder and instructor"),
     t(
@@ -36,15 +45,6 @@ const timeline = () => [
     t(
       "Desenvolvi a API, o design do produto e as integrações de vendas e cobranças. Criei painéis para comparar produtos e vendedores.",
       "I developed the API, product design and integrations for sales and billing. I built dashboards to compare products and salespeople.",
-    ),
-  ],
-  [
-    t("Atual", "Current"),
-    "EVIG",
-    t("Sócio, produção e design", "Co-owner, production and design"),
-    t(
-      "A EVIG é a antiga SALG Agência, que toco com meus sócios. Atendo os clientes, entendo o que eles precisam, pesquiso estilos e desenvolvo as ideias. Também produzo peças em áudio, vídeo e design, como as da GF2 Car.",
-      "EVIG, formerly SALG Agência, is a business I run with my partners. I talk to clients, work out what they need, research styles and develop ideas. I also produce audio, video and design work, such as the GF2 Car pieces.",
     ),
   ],
   [
