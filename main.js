@@ -32,7 +32,7 @@ const timeline = () => [
   [
     "2025 — " + t("hoje", "now"),
     "SALG",
-    t("Fundador e desenvolvedor", "Founder and developer"),
+    t("Cofundador e desenvolvedor", "Co-founder and developer"),
     t(
       "Desenvolvi a API, o design do produto e as integrações de vendas e cobranças. Criei painéis para comparar produtos e vendedores.",
       "I developed the API, product design and integrations for sales and billing. I built dashboards to compare products and salespeople.",
@@ -41,16 +41,16 @@ const timeline = () => [
   [
     t("Atual", "Current"),
     "EVIG",
-    t("Design e produção audiovisual", "Design and video production"),
+    t("Sócio, produção e design", "Co-owner, production and design"),
     t(
-      "A antiga SALG Agência agora é EVIG, um trabalho em equipe com meus sócios. Produzo materiais de identidade visual, peças para redes sociais e vídeos comerciais.",
-      "Formerly SALG Agência, EVIG is a team effort with my partners. I produce brand assets, social media graphics and promotional videos.",
+      "A EVIG é a antiga SALG Agência, que toco com meus sócios. Atendo os clientes, entendo o que eles precisam, pesquiso estilos e desenvolvo as ideias. Também produzo peças em áudio, vídeo e design, como as da GF2 Car.",
+      "EVIG, formerly SALG Agência, is a business I run with my partners. I talk to clients, work out what they need, research styles and develop ideas. I also produce audio, video and design work, such as the GF2 Car pieces.",
     ),
   ],
   [
     "2025 — " + t("hoje", "now"),
     "EJIM Intelligence",
-    t("Fundador e desenvolvedor", "Founder and developer"),
+    t("Cofundador e desenvolvedor", "Co-founder and developer"),
     t(
       "Desenvolvo sistemas de gestão e automações de atendimento. Trabalho também com suporte técnico, atendimento e gestão financeira.",
       "I build management software and support automations. I also work in IT support, customer service and financial management.",
