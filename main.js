@@ -160,13 +160,15 @@ function portfolio() {
       ),
       stack: "Next.js · Supabase · Vitest · n8n",
       note: t(
-        "Telas reais do sistema, sem dados de clientes.",
-        "Real system screens, without client data.",
+        "Telas reais do sistema com dados fictícios.",
+        "Real system screens with sample data.",
       ),
       screens: [
+        ["ejim-dashboard", "Dashboard"],
+        ["ejim-crm", "CRM"],
+        ["ejim-leads", t("Funil de leads", "Lead pipeline")],
+        ["ejim-financeiro", t("Financeiro", "Finance")],
         ["ejim-1", t("Nova entrada", "New intake")],
-        ["ejim-2", t("Relato e atendimento", "Report and service")],
-        ["ejim-3", t("Acesso da equipe", "Team sign-in")],
       ],
     },
     {
@@ -183,16 +185,48 @@ function portfolio() {
       ),
       stack: "Next.js · TypeScript · Supabase",
       url: "https://salg.club",
-      note: t("Telas reais da área de membros.", "Real member portal screens."),
+      note: t(
+        "Telas reais da área de membros e trechos das minhas aulas.",
+        "Real member portal screens and clips from my lessons.",
+      ),
       screens: [
-        ["club-1", t("Início", "Home")],
-        ["club-2", t("Acesso", "Sign-in")],
+        ["club-painel", t("Painel", "Home")],
+        ["videos", t("Videoaulas", "Video lessons")],
+        ["club-aulas", t("Trilhas", "Tracks")],
+        ["club-aula", t("Dentro da aula", "Inside a lesson")],
+        ["club-hubs", "Hubs"],
       ],
     },
   ];
 }
 const shot = (name, alt) =>
   '<img src="assets/' + name + '.webp" alt="' + alt + '" loading="lazy">';
+const lessons = () => [
+  ["a07", t("O Triângulo do Prompt", "The Prompt Triangle")],
+  ["a14", t("Ecossistema Google", "Google Ecosystem")],
+  ["b16", t("Skills na IDE", "Skills in the IDE")],
+  ["b17", t("O que é MCP", "What is MCP")],
+];
+// Trechos curtos e sem som; com movimento reduzido, só tocam pelos controles.
+const clips = () =>
+  '<div class="clips">' +
+  lessons()
+    .map(
+      ([id, name]) =>
+        "<figure><video muted loop playsinline " +
+        (motion.matches ? "controls" : "autoplay") +
+        ' aria-label="' +
+        name +
+        '" poster="assets/aula-' +
+        id +
+        '.webp" src="assets/aula-' +
+        id +
+        '.mp4"></video><figcaption>' +
+        name +
+        "</figcaption></figure>",
+    )
+    .join("") +
+  "</div>";
 function tile(pr) {
   if (pr.key === "vie")
     return (
@@ -200,7 +234,11 @@ function tile(pr) {
       ["vie-1", "vie-2", "vie-3"].map((n) => shot(n, "")).join("") +
       "</div>"
     );
-  return '<div class="window">' + shot(pr.key + "-tile", "") + "</div>";
+  return (
+    '<div class="window">' +
+    shot(pr.key === "salg" ? "salg-tile" : pr.key + "-capa", "") +
+    "</div>"
+  );
 }
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const viewer = $("#viewer"),
@@ -463,7 +501,8 @@ function openCase(idx) {
     controls = $(".controls");
   function update(n) {
     const [name, label] = pr.screens[n];
-    stage.innerHTML = shot(name, pr.name + " · " + label);
+    stage.innerHTML =
+      name === "videos" ? clips() : shot(name, pr.name + " · " + label);
     [...controls.children].forEach((b, i) =>
       b.setAttribute("aria-pressed", i === n),
     );
@@ -491,6 +530,9 @@ $(".lang").onclick = () => {
 $(".menu").onclick = () => nav.showModal();
 $$("dialog").forEach((d) => {
   d.querySelector(".close").onclick = () => d.close();
+  d.addEventListener("close", () =>
+    d.querySelectorAll("video").forEach((v) => v.pause()),
+  );
   d.onclick = (e) => {
     if (e.clientX < d.getBoundingClientRect().left || e.target.closest("a"))
       d.close();
