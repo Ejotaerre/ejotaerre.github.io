@@ -1,4 +1,4 @@
-﻿const $ = (s) => document.querySelector(s);
+const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const arrow = '<svg aria-hidden="true"><use href="#arrow"/></svg>';
 let en = false;
@@ -6,16 +6,6 @@ try {
   en = localStorage.getItem("lang") === "en";
 } catch {}
 const t = (pt, eng) => (en ? eng : pt);
-const brl = (n) =>
-  new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-    maximumFractionDigits: 0,
-  }).format(n);
-const art = window.artwork || [];
-const live = art.filter((x) => /^[CL]/.test(x.id));
-const photos = art.filter((x) => x.id.startsWith("V"));
-const bio = art.find((x) => x.id.startsWith("R"));
 const nav = $("#nav"),
   panel = $("#case");
 let projects = [],
@@ -46,6 +36,15 @@ const timeline = () => [
     t(
       "Desenvolvi a API, o design do produto e as integrações de vendas e cobranças. Criei painéis para comparar produtos e vendedores.",
       "I developed the API, product design and integrations for sales and billing. I built dashboards to compare products and salespeople.",
+    ),
+  ],
+  [
+    t("Atual", "Current"),
+    "EVIG",
+    t("Design e produção audiovisual", "Design and video production"),
+    t(
+      "A antiga SALG Agência agora é EVIG, um trabalho em equipe com meus sócios. Produzo materiais de identidade visual, peças para redes sociais e vídeos comerciais.",
+      "Formerly SALG Agência, EVIG is a team effort with my partners. I produce brand assets, social media graphics and promotional videos.",
     ),
   ],
   [
@@ -103,10 +102,17 @@ function portfolio() {
         "I built a Node.js and TypeScript API that brings together sales, billing events and Meta Ads campaign data. The React dashboard lets the team compare periods, products and salespeople.",
       ),
       stack: "React · TypeScript · Node.js · PostgreSQL · Supabase · Meta Ads",
-      tip: t(
-        "Altere o período para comparar receita e custos.",
-        "Change the time period to compare revenue and costs.",
+      url: "https://salg.online",
+      note: t(
+        "Telas reais do SALG com dados de demonstração.",
+        "Real SALG screens with demo data.",
       ),
+      screens: [
+        ["salg-1", t("Dashboard", "Dashboard")],
+        ["salg-2", t("Rastreamento", "Tracking")],
+        ["salg-3", t("Metas", "Targets")],
+        ["salg-4", t("Ranking", "Ranking")],
+      ],
     },
     {
       key: "vie",
@@ -124,10 +130,18 @@ function portfolio() {
         "As co-founder, I build customizable pages for professionals who rely on Instagram. I work on the interface, link structure and click tracking so people can see where their visitors go.",
       ),
       stack: "Next.js · React · TypeScript · Supabase",
-      tip: t(
-        "Experimente as combinações de cores de uma página de exemplo.",
-        "Try different colors on this example profile.",
+      url: "https://viebio.app",
+      note: t(
+        "Páginas de clientes criadas no Viebio.",
+        "Client pages built with Viebio.",
       ),
+      screens: [
+        ["vie-1", "João Oliveira"],
+        ["vie-2", "Confeitaria Montenegro"],
+        ["vie-3", "Montenegro Ateliê"],
+        ["vie-4", "Preciosa"],
+        ["vie-5", "EJIM"],
+      ],
     },
     {
       key: "ejim",
@@ -145,10 +159,15 @@ function portfolio() {
         "I built CRM, quoting and service management modules for EJIM. The project contains 108 automated tests, including 25 for financial rules. I also created a customer service chatbot workflow using n8n.",
       ),
       stack: "Next.js · Supabase · Vitest · n8n",
-      tip: t(
-        "Ajuste as horas de serviço para recalcular o orçamento.",
-        "Adjust service hours to recalculate the estimate.",
+      note: t(
+        "Telas reais do sistema, sem dados de clientes.",
+        "Real system screens, without client data.",
       ),
+      screens: [
+        ["ejim-1", t("Nova entrada", "New intake")],
+        ["ejim-2", t("Relato e atendimento", "Report and service")],
+        ["ejim-3", t("Acesso da equipe", "Team sign-in")],
+      ],
     },
     {
       key: "club",
@@ -163,147 +182,155 @@ function portfolio() {
         "I co-founded an AI school with a learning portal, lessons and certificates. My work ranges from building the platform to scripting, recording and editing video lessons. I also create visual content and carousels with generative AI.",
       ),
       stack: "Next.js · TypeScript · Supabase",
-      tip: t(
-        "Veja as etapas de produção de uma aula.",
-        "Explore the stages of making a lesson.",
-      ),
+      url: "https://salg.club",
+      note: t("Telas reais da área de membros.", "Real member portal screens."),
+      screens: [
+        ["club-1", t("Início", "Home")],
+        ["club-2", t("Acesso", "Sign-in")],
+      ],
     },
   ];
 }
-function visual(key, n = 0, detail = false) {
-  if (key === "salg") {
-    const [rev, cost, heights] = [
-      [12480, 4140, [22, 42, 28, 60, 42, 78, 95]],
-      [
-        48320,
-        14600,
-        [12, 32, 16, 28, 45, 26, 44, 67, 51, 40, 53, 74, 55, 69, 94],
-      ],
-      [
-        136800,
-        40320,
-        [
-          20, 22, 35, 28, 17, 34, 27, 39, 59, 47, 29, 44, 56, 50, 43, 63, 82,
-          58, 71, 68, 76, 65, 80, 79, 95,
-        ],
-      ],
-    ][n];
+const shot = (name, alt) =>
+  '<img src="assets/' + name + '.webp" alt="' + alt + '" loading="lazy">';
+function tile(pr) {
+  if (pr.key === "vie")
     return (
-      '<div class="dash"><div class="dash-head"><b>salg<span>✳</span></b><span>' +
-      [7, 30, 90][n] +
-      " " +
-      t("dias", "days") +
-      " ⌄</span></div><small>" +
-      t("Receita líquida", "Net revenue") +
-      "</small><strong>" +
-      brl(rev - cost) +
-      '</strong><div class="bars">' +
-      heights.map((h) => '<i style="--h:' + h + '%"></i>').join("") +
-      '</div><div class="stats"><span>' +
-      t("Receita", "Revenue") +
-      " &nbsp; " +
-      brl(rev) +
-      "</span><span>" +
-      t("Custos", "Costs") +
-      " &nbsp; " +
-      brl(cost) +
-      "</span></div></div>"
+      '<div class="phones">' +
+      ["vie-1", "vie-2", "vie-3"].map((n) => shot(n, "")).join("") +
+      "</div>"
     );
-  }
-  if (key === "vie") {
-    const bg = photos.length ? photos[n % photos.length].src : "";
-    return (
-      '<div class="phone t' +
-      n +
-      '"><div class="phone-image" ' +
-      (bg ? 'style="background-image:url(' + bg + ')"' : "") +
-      "></div><b>Lume.</b><small>" +
-      t("Estúdio de design", "Design studio") +
-      "</small>" +
-      [
-        t("Projetos", "Projects"),
-        t("Sobre o estúdio", "Our studio"),
-        t("Contato", "Contact"),
-      ]
-        .map((a) => '<div class="phone-line">' + a + arrow + "</div>")
-        .join("") +
-      "<strong>viebio</strong></div>"
-    );
-  }
-  if (key === "ejim") {
-    const h = n + 2;
-    return (
-      '<div class="receipt"><div class="receipt-title">EJIM<span>#0251</span></div><p>' +
-      t("ORÇAMENTO", "ESTIMATE") +
-      "</p><div>" +
-      t("Diagnóstico", "Assessment") +
-      " <span>R$ 90</span></div><div>" +
-      t("Serviço", "Service") +
-      " × " +
-      h +
-      "h <span>R$ " +
-      h * 120 +
-      "</span></div><strong>Total <span>" +
-      brl(90 + 120 * h) +
-      '</span></strong><div class="barcode"></div></div>'
-    );
-  }
-  if (key === "club")
-    return (
-      '<div class="lesson"><small>SALG CLUB &nbsp; / &nbsp; 0' +
-      (n + 1) +
-      "</small><b>" +
-      [
-        t("Roteiro", "Script"),
-        t("Gravação", "Recording"),
-        t("Edição", "Editing"),
-      ][n] +
-      "</b><div>" +
-      Array.from(
-        { length: 55 },
-        (_, i) =>
-          '<i style="height:' +
-          (12 + Math.abs(Math.sin(i * 0.32 + n) * Math.cos(i * 6)) * 86) +
-          '%"></i>',
-      ).join("") +
-      "</div></div>"
-    );
+  return '<div class="window">' + shot(pr.key + "-tile", "") + "</div>";
 }
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const viewer = $("#viewer"),
+  strip = $(".strip"),
   rail = $(".frames");
+const slides = works.flatMap((work) =>
+  work.slides.map((src, i) => ({ src, work, i })),
+);
+const glide = () => (motion.matches ? "instant" : "smooth");
+const centerOf = (el) =>
+  el.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2;
 let slide = 0;
-function displaySlide(index) {
-  slide = (index + live.length) % live.length;
-  let item = live[slide],
-    caption = t(item.label, item.english);
-  $("#viewer img").src = item.src;
-  $("#viewer img").alt = caption;
-  $("#viewer figcaption").textContent =
-    "0" + (slide + 1) + " / 08   ·   " + caption;
-  if (!viewer.open) viewer.showModal();
+function nearest() {
+  let best = 0,
+    gap = Infinity;
+  [...strip.children].forEach((el, i) => {
+    const d = Math.abs(centerOf(el) - strip.scrollLeft);
+    if (d < gap) {
+      gap = d;
+      best = i;
+    }
+  });
+  return best;
 }
-$("#prev").onclick = () => displaySlide(slide - 1);
-$("#forward").onclick = () => displaySlide(slide + 1);
+function caption() {
+  const { work, i } = slides[slide];
+  $("#viewer figcaption").textContent =
+    t(work.label, work.english) +
+    (work.slides.length > 1
+      ? "   ·   " + (i + 1) + "/" + work.slides.length
+      : "");
+  $("#prev").disabled = slide === 0;
+  $("#forward").disabled = slide === slides.length - 1;
+  [...strip.children].forEach((el, n) =>
+    el.classList.toggle("current", n === slide),
+  );
+}
+function showSlide(index, behavior = glide()) {
+  slide = Math.max(0, Math.min(slides.length - 1, index));
+  strip.scrollTo({ left: centerOf(strip.children[slide]), behavior });
+  caption();
+}
+function openViewer(index) {
+  viewer.showModal();
+  showSlide(index, "instant");
+  strip.focus({ preventScroll: true });
+}
+let settle;
+strip.addEventListener(
+  "scroll",
+  () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      if (!viewer.open || strip.classList.contains("dragging")) return;
+      slide = nearest();
+      caption();
+    }, 90);
+  },
+  { passive: true },
+);
+$("#prev").onclick = () => showSlide(slide - 1);
+$("#forward").onclick = () => showSlide(slide + 1);
 viewer.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight") displaySlide(slide + 1);
-  if (e.key === "ArrowLeft") displaySlide(slide - 1);
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  showSlide(slide + step);
 });
-let touch;
-viewer.addEventListener(
-  "touchstart",
+let wheelAt = 0;
+strip.addEventListener(
+  "wheel",
   (e) => {
-    touch = e.touches.length === 1 ? e.touches[0].clientX : null;
+    if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    if (e.timeStamp - wheelAt < 320 || Math.abs(e.deltaY) < 8) return;
+    wheelAt = e.timeStamp;
+    showSlide(slide + Math.sign(e.deltaY));
   },
-  { passive: true },
+  { passive: false },
 );
-viewer.addEventListener(
-  "touchend",
-  (e) => {
-    if (touch != null && Math.abs(e.changedTouches[0].clientX - touch) > 48)
-      displaySlide(slide + (touch > e.changedTouches[0].clientX ? -1 : 1));
-  },
-  { passive: true },
-);
+// Toque e touchpad usam a rolagem nativa; aqui entra o arraste com o mouse.
+function draggable(el, release) {
+  let from = null,
+    moved = 0;
+  el.addEventListener("dragstart", (e) => e.preventDefault());
+  el.addEventListener("pointerdown", (e) => {
+    moved = 0;
+    if (e.pointerType !== "mouse" || e.button) return;
+    from = { x: e.clientX, left: el.scrollLeft };
+  });
+  addEventListener("pointermove", (e) => {
+    if (!from) return;
+    moved = from.x - e.clientX;
+    if (Math.abs(moved) > 5) el.classList.add("dragging");
+    if (el.classList.contains("dragging")) el.scrollLeft = from.left + moved;
+  });
+  const end = () => {
+    if (!from) return;
+    from = null;
+    if (!el.classList.contains("dragging")) return;
+    release(moved);
+    setTimeout(() => el.classList.remove("dragging"), motion.matches ? 0 : 420);
+  };
+  addEventListener("pointerup", end);
+  addEventListener("pointercancel", end);
+  el.addEventListener(
+    "click",
+    (e) => {
+      if (Math.abs(moved) > 5) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    true,
+  );
+}
+draggable(strip, (moved) => {
+  const near = nearest();
+  showSlide(
+    near === slide && Math.abs(moved) > 50 ? slide + Math.sign(moved) : near,
+  );
+});
+draggable(rail, (moved) => {
+  const unit = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+  const at = rail.scrollLeft / unit;
+  rail.scrollTo({
+    left: (moved > 0 ? Math.ceil(at - 0.15) : Math.floor(at + 0.15)) * unit,
+    behavior: glide(),
+  });
+});
 function moveRail(direction) {
   const unit = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
   const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
@@ -313,10 +340,7 @@ function moveRail(direction) {
       : direction < 0 && rail.scrollLeft < 5
         ? rail.scrollWidth
         : rail.scrollLeft + direction * unit;
-  rail.scrollTo({
-    left: dest,
-    behavior: motion.matches ? "instant" : "smooth",
-  });
+  rail.scrollTo({ left: dest, behavior: glide() });
 }
 $("#left").onclick = () => moveRail(-1);
 $("#right").onclick = () => moveRail(1);
@@ -338,19 +362,27 @@ function render() {
     el.setAttribute("aria-label", t(el.dataset.original, el.dataset.aria));
   });
   rail.replaceChildren();
-  live.forEach((item, i) => {
+  covers.forEach(([id, index]) => {
+    const at = slides.findIndex((x) => x.work.id === id && x.i === index);
+    const { src, work } = slides[at];
+    const name = t(work.label, work.english);
     const btn = document.createElement("button");
     btn.innerHTML =
-      '<img src="' +
-      item.src +
-      '" alt="' +
-      t(item.label, item.english) +
-      '" loading="lazy"><span>' +
-      t(item.label, item.english) +
-      "</span>";
-    btn.onclick = () => displaySlide(i);
+      '<img src="' + src + '" alt="" loading="lazy"><span>' + name + "</span>";
+    btn.onclick = () => openViewer(at);
     rail.append(btn);
   });
+  strip.replaceChildren(
+    ...slides.map(({ src, work, i }, n) => {
+      const img = document.createElement("img");
+      img.loading = "lazy";
+      img.alt = t(work.label, work.english) + " " + (i + 1);
+      img.className = /gf2|l03/.test(src) ? "story" : "";
+      img.src = src;
+      img.onclick = () => n !== slide && showSlide(n);
+      return img;
+    }),
+  );
 
   $("#collection").innerHTML = projects
     .map(
@@ -363,7 +395,7 @@ function render() {
         '" data-project="' +
         i +
         '">' +
-        visual(pr.key) +
+        tile(pr) +
         '</button><div class="proj-info"><div><h3>' +
         pr.name +
         "</h3><p>" +
@@ -391,9 +423,8 @@ function render() {
         "</p></details>",
     )
     .join("");
-  $(".bio-visual").innerHTML = bio
-    ? '<img loading="lazy" alt="Emmanuel Marcos Júnior" src="' + bio.src + '">'
-    : '<div class="bio-type">EM<span>J.</span></div>';
+  $(".bio-visual").innerHTML =
+    '<img loading="lazy" alt="Emmanuel Marcos Júnior" src="assets/r08.webp">';
 }
 function openCase(idx) {
   current = idx;
@@ -415,87 +446,36 @@ function openCase(idx) {
     t("Ferramentas", "Tools") +
     "</h3><p>" +
     pr.stack +
-    '</p><button class="next">' +
+    "</p>" +
+    (pr.url
+      ? '<a class="visit" href="' +
+        pr.url +
+        '" target="_blank" rel="noopener">' +
+        t("Visitar ", "Visit ") +
+        pr.url.replace("https://", "") +
+        arrow +
+        "</a>"
+      : "") +
+    '<button class="next">' +
     t("Próximo projeto", "Next project") +
     " &nbsp; →</button>";
-  let n = 0;
-  const labels = {
-    salg: [7, 30, 90].map((num) => num + t(" dias", " days")),
-    vie: [t("Âmbar", "Amber"), t("Índigo", "Indigo"), t("Sálvia", "Sage")],
-    club: [
-      t("Roteiro", "Script"),
-      t("Gravação", "Recording"),
-      t("Edição", "Editing"),
-    ],
-  };
-  let c = $(".controls");
-  function update() {
-    $(".stage").innerHTML = visual(k, n, true);
-    {
-      $(".note").textContent =
-        (k === "club"
-          ? ""
-          : t(
-              "Demonstração com dados fictícios. ",
-              "Demo with sample data. ",
-            )) + pr.tip;
-      if (k === "club")
-        $(".note").textContent = [
-          t(
-            "Roteiro · Defino o que a turma deve conseguir fazer ao final e organizo a explicação em etapas.",
-            "Script · I define the learning goal and break the explanation down into steps.",
-          ),
-          t(
-            "Gravação · Mostro a aplicação do conceito na tela enquanto explico cada decisão.",
-            "Recording · I demonstrate the idea on screen and explain each decision.",
-          ),
-          t(
-            "Edição · Ajusto o ritmo da explicação e preparo a aula para a área de membros.",
-            "Editing · I refine the pacing and prepare the lesson for the member portal.",
-          ),
-        ][n];
-      if (k === "ejim") $("#hours").textContent = n + 2 + " h";
-      else
-        $$(".controls button").forEach((b, i) =>
-          b.setAttribute("aria-pressed", i === n),
-        );
-    }
+  const stage = $(".stage"),
+    controls = $(".controls");
+  function update(n) {
+    const [name, label] = pr.screens[n];
+    stage.innerHTML = shot(name, pr.name + " · " + label);
+    [...controls.children].forEach((b, i) =>
+      b.setAttribute("aria-pressed", i === n),
+    );
   }
-  if (k === "ejim") {
-    c.innerHTML =
-      '<button class="prev" aria-label="' +
-      t("Diminuir horas", "Reduce hours") +
-      '">' +
-      "−" +
-      '</button><span id="' +
-      "hours" +
-      '"></span><button class="more" aria-label="' +
-      t("Aumentar horas", "Increase hours") +
-      '">' +
-      "+" +
-      "</button>";
-    const change = (d) => {
-      n = Math.min(8, Math.max(-1, n + d));
-      if (k === "ejim") {
-        $(".prev").disabled = n === -1;
-        $(".more").disabled = n === 8;
-      }
-      update();
-    };
-    $(".prev").onclick = () => change(-1);
-    $(".more").onclick = () => change(1);
-  } else {
-    labels[k].forEach((txt, i) => {
-      const b = document.createElement("button");
-      b.textContent = txt;
-      b.onclick = () => {
-        n = i;
-        update();
-      };
-      c.append(b);
-    });
-  }
-  update();
+  pr.screens.forEach(([, label], i) => {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.onclick = () => update(i);
+    controls.append(b);
+  });
+  $(".note").textContent = pr.note;
+  update(0);
   $(".next").onclick = () => openCase((current + 1) % projects.length);
   if (!panel.open) panel.showModal();
   panel.scrollTop = 0;
@@ -521,8 +501,11 @@ $("#collection").onclick = (e) => {
   if (b) openCase(+b.dataset.project);
 };
 panel.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight") $(".more")?.click();
-  if (e.key === "ArrowLeft") $(".prev")?.click();
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!step) return;
+  const all = $$(".controls button");
+  const now = all.findIndex((b) => b.getAttribute("aria-pressed") === "true");
+  all[(now + step + all.length) % all.length].click();
 });
 function clock() {
   $("time").textContent = new Intl.DateTimeFormat("pt-BR", {
@@ -535,8 +518,7 @@ clock();
 setInterval(clock, 15000);
 render();
 const hero = $(".hero"),
-  scene = $(".scene"),
-  motion = matchMedia("(prefers-reduced-motion: reduce)");
+  scene = $(".scene");
 function scrollFrame() {
   const dist = scene.offsetHeight - hero.offsetHeight;
   const pct = dist > 0 ? Math.max(0, Math.min(1, scrollY / dist)) : 0;
