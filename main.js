@@ -569,3 +569,17 @@ function scrollFrame() {
 addEventListener("scroll", scrollFrame, { passive: true });
 addEventListener("resize", scrollFrame);
 scrollFrame();
+
+// Os clipes da bancada só tocam enquanto estão visíveis.
+const bench = $$(".bench video");
+if (motion.matches) bench.forEach((v) => (v.controls = true));
+else {
+  const watch = new IntersectionObserver(
+    (entries) =>
+      entries.forEach(({ target, isIntersecting }) =>
+        isIntersecting ? target.play().catch(() => {}) : target.pause(),
+      ),
+    { threshold: 0.25 },
+  );
+  bench.forEach((v) => watch.observe(v));
+}
