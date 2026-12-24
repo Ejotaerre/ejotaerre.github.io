@@ -25,8 +25,8 @@ const timeline = () => [
     "EVIG",
     t("Sócio, produção e design", "Co-owner, production and design"),
     t(
-      "A EVIG é a antiga SALG Agência, que toco com meus sócios. Atendo os clientes, entendo o que eles precisam, pesquiso estilos e desenvolvo as ideias. Também produzo peças em áudio, vídeo e design, como as da GF2 Car.",
-      "EVIG, formerly SALG Agência, is a business I run with my partners. I talk to clients, work out what they need, research styles and develop ideas. I also produce audio, video and design work, such as the GF2 Car pieces.",
+      "Toco a EVIG com meus sócios. Atendo os clientes, entendo o que eles precisam, pesquiso estilos e desenvolvo as ideias. Também produzo peças em áudio, vídeo e design, como as da GF2 Car.",
+      "I run EVIG with my partners. I talk to clients, work out what they need, research styles and develop ideas. I also produce audio, video and design work, such as the GF2 Car pieces.",
     ),
   ],
   [
